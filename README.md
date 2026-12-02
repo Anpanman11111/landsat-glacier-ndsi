@@ -24,9 +24,22 @@ All satellite data were imported from the Google Earth Engine Data Catalog:
 Note that median composite + NDSI were used to address transient clouds as traditional GEE cloud mask confuses snow with clouds, resulting in images with very few pixels left.
 
 
-## Results and Limitations
+## Results
+<p align="center">
+  <img src="./outputs/glacier_ndsi_comparison.png" width="80%">
+</p>
+
+<p align="center">
+  <img src="./outputs/glacier_ndsi_final_map.png" width="80%">
+</p>
+
 - The final dNDSI map shows negative NDSI change concentrated along parts of the glacier margins and downstream ablation zone, suggesting reduced surface snow/ice between summer 2000 and summer 2024.
-- However, Landsat optical imagery can only track surface snow/ice changes and cannot represent subsurface loss or total glacier mass change. This is highly relevant as Jakobshavn Glacier is a marine-terminating glacier, with warm current flowing deep through the Ilulissat Icefjord trough, directly undermining the glacier from below. Thus, additional investigation into the change in elevation of the glacier or the ocean temperature is required.
+
+
+## Limitations
+- Landsat optical imagery can only track surface snow/ice changes and cannot represent subsurface loss or total glacier mass change. This is highly relevant as Jakobshavn Glacier is a marine-terminating glacier, with warm current flowing deep through the Ilulissat Icefjord trough, directly undermining the glacier from below. Thus, additional investigation into the change in elevation of the glacier or the ocean temperature is required.
+- NDSI threshold of ≥ 0.3 was applied to both summer composites before differencing to distinguish snow/ice from other surfaces. Consequently, pixels that transitioned between snow/ice and non-snow/ice conditions are excluded from the final dNDSI map, potentially omitting key changes in snow/ice cover.
+- Median compositing and NDSI thresholding can still leave residual cloud contamination.
 
 
 ## Tools
